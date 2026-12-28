@@ -1,0 +1,6 @@
+.venv/
+results-quick/
+__pycache__/
+*.pyc
+results/raw/*/*.tmp
+results/raw/

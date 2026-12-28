@@ -1,0 +1,384 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newenvironment{pstmt}[1][]{\par\medskip\noindent\textbf{#1.}\itshape\ }{\par\medskip}
+\title{Undo Planning as MaxSAT: Scoped Recovery for Data That AI Agents Change\\[4pt]
+\large Proofs supplement}
+\author{D. Chukkapalli, S. Mishra and G. R. Naik}
+\date{}
+\begin{document}
+\maketitle
+\noindent This supplement gives the full statements and proofs that the paper shortens for length.
+Notation (slots $\sigma$, candidate sets $D$, stages, the values $c(\sigma)$ and $v_1^-$, flags
+$x_a$, the hard clauses H1--H5 and the soft tiers T1--T4) is that of Section~3 of the paper, and
+numbers of sections, tables, propositions and observations refer to the paper. Where a statement
+here differs in wording from the paper's, this version is the precise one.
+
+\section{Exactness of the invariant families (Section~3.1)}
+A state is \emph{producible} if some choice of flags and candidates that meets H2, H3 and, in
+whole-session mode, H5 (the hard clauses of Section~3.3) produces it. A family is \emph{exact} on a trial if, in every producible
+state, its instances all hold exactly when the checker clauses it is written for have no violation
+there beyond those every producible state has; each clause of the test checker has a family.
+Proposition~3.1 does not use exactness. Exactness is what links a least plan to the
+checker: when every family is exact, the trees of the admissible plans are exactly the producible
+trees with no checker violation that some producible tree avoids. We do not claim it on every trial. It can break when a
+plan leaves absent a file planned entry by entry (minimal mode keeping F1's deletion of
+\texttt{docs/index.json}), when an instance over some slot is false in every producible state (MaxRestore
+then falls back), and in cases no test session creates (path patterns unlike the checker's, a written
+seal, a row-planned ledger with wrong balances). The shadow check sees only plans whose trees break
+a clause the specification missed; a specification stricter than the checker makes the hard
+clauses unsatisfiable, or yields or a plan least for $\Sigma$ but not least among the trees the checker
+accepts.
+
+\section{Least-collateral repair}
+\begin{pstmt}[Proposition 3.1: Least-collateral repair]
+Fix the candidate sets $D$. Suppose every instance over constants only holds in the current tree and
+no instance is refused as too large. The optimal assignments of the weighted instance H1--H4 (and H5
+in whole-session mode) with soft tiers T1--T4 are exactly the $\preceq$-least admissible plans whose
+slot values lie in $D$, where $n_i$ counts the violated clauses of tier $i$.
+\end{pstmt}
+\begin{proof}
+H1 gives each slot exactly one candidate, and H2 holds exactly when that candidate is compatible
+with the flags of the actions that changed the slot. Given H1, H4 forbids exactly the tuples of
+candidate values that falsify an instance with at least one atom on a slot (a slot with a single
+candidate counts, and contributes its one value). The instances with no such atom are over constants
+only and hold by assumption, so H4 holds of an assignment if and only if its state satisfies every
+instance the families return, that is, satisfies $\Sigma$. H3 is the rule for plain files changed
+after the session, and H5 is the whole-session condition. Hence the hard clauses hold of an
+assignment if and only if it encodes an admissible plan. Its cost is $\sum_k w_k n_k$. For every $k$,
+the tiers below $k$ contribute at most $\sum_{j>k} |T_j|\, w_j = w_k - 1 < w_k$, so one more violated
+clause in tier $k$ outweighs any change in the tiers below. Hence cost is strictly monotone in the
+lexicographic order of $(n_1, \dots, n_4)$, and the assignments of least cost are those whose vector
+is lexicographically least.
+\end{proof}
+
+\section{The order as a revision operator}
+The order is defined on plans, and in minimal mode one tree state can come from plans with different
+flags. Rank a producible state $s$ (Section~3.1) by $r(s)$, the lexicographically least
+vector $(n_1, \dots, n_4)$ of a plan that produces it and meets H1--H3 and, in whole-session mode,
+H5. Only $n_3$ can differ between such plans, and in whole-session mode it is not counted. The rank
+is defined on producible states only, and it does not depend on the invariants. For a specification
+$\Sigma$, let $\mathrm{Mod}(\Sigma)$ be the producible states that satisfy $\Sigma$, the states of
+admissible plans, and let $T \circ \Sigma$ be its $r$-least states, for the current tree $T$.
+
+\begin{pstmt}[Observation 3.2: The order as a revision operator]
+Fix the current tree $T$, the journal, the parsers and the mode, and so the producible states and
+$r$, and let $\Sigma$ range over specifications with these parsers.
+\begin{enumerate}
+\item[(a)] Under the assumptions of Proposition~3.1, the trees of the optimal
+assignments are exactly $T \circ \Sigma$, and the tree MaxRestore plans is one of them.
+\item[(b)] $\circ$ satisfies the Katsuno--Mendelzon postulates R1--R6 with $\psi = T$:
+$T \circ \Sigma \subseteq \mathrm{Mod}(\Sigma)$ (R1); $T \circ \Sigma = \{T\}$ when
+$T \in \mathrm{Mod}(\Sigma)$ (R2); $T \circ \Sigma \ne \emptyset$ when
+$\mathrm{Mod}(\Sigma) \ne \emptyset$ (R3); specifications with the same admissible states give the
+same result (R4); and if some state of $T \circ \Sigma$ satisfies a further specification
+$\Sigma'$, then $T \circ (\Sigma \cup \Sigma') = (T \circ \Sigma) \cap \mathrm{Mod}(\Sigma')$ (R5
+and R6).
+\end{enumerate}
+\end{pstmt}
+\begin{proof}
+(a) Let $p$ be a $\preceq$-least admissible plan with vector $V$ and state $s$. Some plan producing
+$s$ has vector $r(s) \le_{\mathrm{lex}} V$, and it is admissible, so $r(s) = V$; conversely a state
+of rank $V$ is produced by a plan of vector $V$, which is least. Proposition~3.1 turns
+least plans into optimal assignments. (b) Adding an invariant family changes neither the slots nor
+the candidates, which are built from the journal, the tree and the parsers alone, so the producible
+states and $r$ stay the same, $\mathrm{Mod}(\Sigma \cup \Sigma') = \mathrm{Mod}(\Sigma) \cap
+\mathrm{Mod}(\Sigma')$, and $r$ is one total preorder on one finite set. R1, R3 and R4 hold for the
+minima of any total preorder on a finite set. For R2, let $T$ be producible. Its slots all keep
+their current values, so it violates no T2 or T4 clause, and the current value satisfies every T1
+clause of its slot (after the session it is the protected value, and it occurs after every gap or
+is neutral); in minimal mode the plan that keeps every action produces $T$, with $n_3 = 0$. So
+$r(T)$ is the zero vector, while every other producible state gives some slot a value other than its
+current one and so violates a T2 or a T4 clause. If a state of rank
+$m = \min r(\mathrm{Mod}(\Sigma))$ satisfies $\Sigma'$, the least rank on
+$\mathrm{Mod}(\Sigma) \cap \mathrm{Mod}(\Sigma')$ is also $m$, and its states of rank $m$ are those
+of $T \circ \Sigma$ that satisfy $\Sigma'$.
+\end{proof}
+
+\noindent Observation~3.2 is weak, and we claim no more for it. In minimal mode $T$ is
+producible, so R2 applies whenever $T$ satisfies $\Sigma$. In whole-session mode $T$ is producible
+exactly when every slot that the session changed, and no one changed after it, has $c(\sigma) =
+v_1^-$, the value it had before the agent's first action on it (as after a session that changed a
+value and changed it back); otherwise R2 is
+vacuous, and $T \circ \Sigma$ does not contain $T$ even when $T$ satisfies every invariant, which is
+what undoing the whole session means. For a single tree, every total preorder on the producible
+states in which $T$, if producible, is strictly lowest satisfies R1--R6, so the Katsuno--Mendelzon
+reading \cite{katsuno1991revision} adds nothing to the order beyond its totality and that minimum. It
+is not an operator on arbitrary $\psi$: it is defined for one tree, and its order depends on the
+journal as well (stages, gaps and later edits), so we claim nothing about how it changes with
+$\psi$, nor about iterated revision. Nor does it speak of the checker: $\mathrm{Mod}(\Sigma)$ is
+defined by the instances the families return, and it is the set of producible states with no
+checker violation that some producible state avoids on the trials where every family is exact,
+which we do not claim for every trial (Section~3.1). What it does give is practical. A specification can be refined: if some
+planned tree already meets a new invariant, adding it only narrows the choice among the trees that
+were least. And the statement is about planned trees. The tree MaxRestore commits may be the
+fallback's: after an unsatisfiable or too-large instance, a timeout or an error, and after a shadow
+check that finds a violation when the fallback, run on a copy, leaves fewer
+(Section~3.4); the observation says nothing about those trees. What distinguishes the
+order from a Dalal-style distance, which counts changed atoms, is the tiering: it weighs a change by
+whose work it destroys. On the MaxSAT side, the soft clauses an optimal assignment violates form a
+correction set of least lexicographic cost, hence a minimal correction subset of the soft clauses
+with priorities. \cite{marquessilva2013mcs}
+
+\section{Complexity}
+\begin{pstmt}[Proposition 3.3: Complexity]
+Suppose the parsers (parse, serialize, governing, derive), the invariant families and every
+predicate run in polynomial time. Given a specification $\Sigma$, a journal, a tree and a bound vector
+$(k_1, \dots, k_4)$, deciding whether an admissible plan with $(n_1, \dots, n_4) \le_{\mathrm{lex}}
+(k_1, \dots, k_4)$ exists is NP-complete in both modes; deciding whether any admissible plan exists
+is already NP-hard, even with instances of three atoms.
+\end{pstmt}
+\begin{proof}
+Membership: the slots, candidates and instances are then computed in polynomial time, and a plan has one value per slot and one flag per action, and checking the linking constraints, H3, H5,
+every instance's predicate and the counts takes polynomial time. Hardness, by
+reduction from 3-SAT: for each variable $u$ let the session have one action that changes entry $u$
+of a structured file from 0 to 1, so that the entry's slot has candidates $\{0, 1\}$ and, in minimal
+mode, either value is admissible; for each clause let one instance over the three entries of its
+variables require that one of its literals holds. An admissible plan exists if and only if the
+formula is satisfiable. H5 fixes the flags but not the values of every slot, so the same holds in
+whole-session mode: let the session change entry $u$ from 0 to 1 and another writer then change it to
+2; under H5 the slot keeps the candidates 0 (its value before the session) and 2 (the current value,
+neutral), and the clause instances are read over $\{0, 2\}$.
+\end{proof}
+
+\section{Complexity on the evaluated fragment}
+Proposition~3.3 is a worst-case bound, and its reduction uses instances that are
+disjunctions over three independent atoms, which the test specification does not have. Call an
+instance \emph{binary} if its predicate is a conjunction of conditions on at most two of its atoms.
+Every instance of Table~1 is binary: \textsf{Covers} and \textsf{Refers} have two atoms,
+a \textsf{Cites} instance is the conjunction, over its targets, of ``if the report's content cites
+this target, the target exists'', and \textsf{Sealed}, \textsf{LedgerValid} and \textsf{Readable} are
+unary. The planner does not see this structure: it receives each predicate as a black box and
+enumerates its tuples (Section~3.3), whose number is the product of the candidate
+counts of its slots: a \textsf{Cites} instance over $k$ targets has $2^{k+1}$ tuples already when the
+report and each target have two candidates, although it is a conjunction of $k$ conditions. The
+proposition below is
+about the problem, with each instance given as its list of conditions, not about the planner's
+encoding.
+
+\begin{pstmt}[Proposition 3.4: Complexity on the evaluated fragment]
+Suppose the assumptions of Proposition~3.3 hold and every instance is binary and given as
+its list of conditions.
+\begin{enumerate}
+\item[(a)] If every slot has at most two candidates, whether an admissible plan exists can be
+decided, in either mode, in time linear in the size of a 2-CNF formula that is computed in
+polynomial time and has at most four clauses per condition and a number of linking clauses linear in
+the number of pairs of a slot and an action that changed it.
+\item[(b)] In minimal mode, deciding whether an admissible plan exists is NP-complete, already when
+the only family is \textsf{Cites}, no other writer touched the tree, and no slot has more than three
+candidates.
+\item[(c)] In minimal mode, deciding whether an admissible plan with $n_3 \le k$ exists is
+NP-complete, already when the only family is \textsf{Refers}, every slot has two candidates and no
+other writer touched the tree. Then tiers T1 and T2 are empty and an admissible plan always exists,
+so computing a $\preceq$-least plan is NP-hard because of tier T3 alone. The same holds for
+$n_4 \le k$ with T3 left out, and for flat weights.
+\item[(d)] In whole-session mode, if every instance over constants only holds in the current tree and
+every instance mentions at most one open slot, in the sense of Proposition~3.6, a
+$\preceq$-least plan, or the fact that none exists, is computed in polynomial time by the per-slot
+rule of Proposition~3.6(b).
+\end{enumerate}
+\end{pstmt}
+\begin{proof}
+Membership in NP follows as in the proof of Proposition~3.3: guess a plan, then check it
+and the count. (a) With at most two candidates, one Boolean per slot
+replaces H1. Under H1, H2 is equivalent to the binary clauses $\neg x_{b_j} \vee \neg y_{\sigma,v}$ for
+every candidate $v$ not compatible with inverting $b_j$ and $x_{b_j} \vee \neg y_{\sigma,v}$ for every
+$v$ not compatible with keeping it. H3 and H5 are unit clauses. Each condition of a binary instance
+is, once its constant atoms are evaluated, a relation on at most two Booleans, which is a conjunction
+of at most four clauses of two literals. The hard part is therefore a 2-CNF formula of the stated
+size, and 2-SAT is decided in time linear in the size of the formula (Aspvall, Plass and Tarjan's
+strongly-connected-components algorithm).
+
+(b) Reduce from 3-SAT, in its NP-complete form in which every clause has three literals over three
+distinct variables. For each variable $u$, let one action $a_u$ of the session create a document
+$p_u$ and delete a document $n_u$ that exists before the session, both under
+\texttt{docs/policies/}, so that no manifest governs them. Let the seal list none of the reduction's
+files (in the test tree it lists only files under \texttt{archive/}), let no file of the reduction be
+indexed, and let no report cite $p_u$ or $n_u$ except the clause reports below. For each clause
+$\ell_1 \vee \ell_2 \vee \ell_3$, let a report $\texttt{docs/reports/}r\texttt{.txt}$, directly in
+that folder, contain before the session a single
+\texttt{Ref:} line naming $f(\ell_1)$, where $f(u) = p_u$ and $f(\neg u) = n_u$; let one action of
+the session rewrite it to name only $f(\ell_2)$, and a later action to name only $f(\ell_3)$. These
+two actions are fresh for each clause: they are distinct from every $a_u$ and from the actions of
+every other clause, and they change only that report. By H2, $p_u$ exists if and only if $a_u$ is
+kept and $n_u$ exists if and only if it is inverted, so $\beta(u) = \neg x_{a_u}$ is an assignment
+and $f(\ell)$ exists exactly when $\ell$ is true under $\beta$. Because the three literals are over
+distinct variables, the report's three contents are distinct, and its slot has the three candidates
+of its history at stages 0, 1 and 2; the stage rule allows the first when both of its actions are
+inverted, the second when only the later one is, and the third when neither is, and forbids
+inverting the earlier action alone. So the report can name any one of its clause's literals, and its
+\textsf{Cites} instance requires the named document to exist. No index entry slot is created (no
+file has an entry, the documents derive only $\bot$, and the reports, which exist in every
+candidate, derive nothing), and no other family applies. An admissible plan exists
+if and only if the formula is satisfiable.
+
+(c) Reduce from vertex cover, NP-complete by Karp's reduction. For a graph $(V, E)$, orient each edge
+$\{u, v\}$ as $(u, v)$ with $u < v$, and let a document $d_{uv}$ under \texttt{docs/policies/}
+exist before the session. The tree has no reports, its index has no entry before the session, and,
+as in (b), the seal lists none of these documents.
+Action $a_u$ adds an index entry for $d_{uv}$ for every edge $(u, v)$ and deletes $d_{wu}$ for every
+edge $(w, u)$. The entry of $d_{uv}$ has the candidates $\bot$ (stage 0) and its title (stage 1);
+the $\bot$ derived from the document's absence is the same value and keeps its stage, so the entry
+has two candidates and is $\bot$ if and only if $a_u$ is inverted. The document has its content
+(stage 0) and $\bot$ (stage 1), so it exists if and only if $a_v$ is inverted. Its \textsf{Refers}
+instance is the clause $x_{a_u} \vee x_{a_v}$. Every slot is changed by the session and no other
+writer exists, so T1 and T2 are empty, and inverting every action is admissible. Then $n_3$ is the
+number of inverted actions, and an admissible plan with $n_3 \le k$ exists if and only if the graph
+has a vertex cover of size at most $k$. Every slot is changed by exactly one action and takes a
+non-current value exactly when that action is inverted, so $n_4 = \sum_{u\ \text{inverted}}
+\deg(u)$. Let each $a_u$ also create $\Delta - \deg(u)$ files outside \texttt{docs/},
+\texttt{records/}, \texttt{archive/} and the ledger, which no parser governs and no invariant
+mentions, with $\Delta$ the largest degree; then $n_4 = \Delta\, n_3$, which gives the claim for T4
+alone and, since the flat cost is $n_3 + n_4 = (\Delta + 1)\, n_3$, for flat weights. (d) is
+Proposition~3.6(b) together with Proposition~3.1.
+\end{proof}
+
+\noindent The two reductions locate the difficulty of minimal mode. Deciding whether any plan exists
+becomes hard only when a slot has three or more candidates: a slot the session changed twice, or one
+with a derived candidate, lets one choice of flags select among several values, and a single-antecedent
+implication from that slot then acts as a disjunction. With two candidates per slot it is 2-SAT.
+Choosing a least plan is hard already with two candidates and one binary family, because tier T3
+(or T4) asks for the fewest inversions that cover every broken \textsf{Refers} instance, which is
+vertex cover. Tiers T1 and T2 are empty in both constructions, and we have not determined whether
+minimizing $n_1$, or $(n_1, n_2)$, alone is hard on the fragment. For the specification of
+Table~1, which meets the premise of Proposition~3.6, the MaxSAT solver is
+not needed in whole-session mode; (d) does not cover binary instances that couple two open slots.
+In minimal mode, by (c), no
+polynomial-time algorithm computes least plans unless $\mathrm{P} = \mathrm{NP}$.
+Whether the instances of F1--F6 are hard in practice is a separate question, which the solve times of
+Section~4.8 answer for this test set.
+
+\section{Whole-session planning decomposes per slot}
+\begin{pstmt}[Observation 3.5: What whole-session mode leaves to the solver]
+In whole-session mode, every admissible plan gives each slot the session changed either its value
+before the session's first action on it, a neutral value, or, when another writer changed it after
+the session, its current value, which is the only value that satisfies the slot's T1 clause. The
+solver therefore chooses only where such a slot has more than one of these values, or where an
+invariant ties slots together that no fixed rule sets consistently.
+\end{pstmt}
+\begin{proof}
+H5 sets $x_{b_j}$ for every $j$, so by H2 the value must be compatible with inverting every action
+that changed the slot. A non-neutral value is compatible with inverting $b_1$ only if it occurs at
+stage 0, i.e.\ it is $v_1^-$. The rest is the definition of the T1 clause.
+\end{proof}
+
+Call a candidate of a slot \emph{open} if it is compatible with inverting every action that changed
+the slot, and the slot \emph{open} if it has two or more open candidates; a slot no action changed
+has every candidate open. In whole-session mode, H5 and H2 allow only open values. Say that an
+instance \emph{mentions} a slot if one of its atoms is read from that slot. Give each open value $v$
+of a slot $\sigma$ the \emph{cost} $c_\sigma(v) = (n_1, n_2, n_4)$ of the soft clauses of $\sigma$ it
+violates: the T1 clauses of $\sigma$, and its T2 or T4 unit clause.
+
+\begin{pstmt}[Proposition 3.6: Whole-session planning decomposes per slot]
+In whole-session mode, every file slot has exactly one open value. Suppose no instance is refused as
+too large and every instance mentions at most one open slot, and call an open value of a slot
+\emph{allowed} if, with every slot that is not open at its only open value, it falsifies none of the
+instances that mention the slot. For the weighted instance H1--H5 with soft tiers T1, T2 and T4:
+\begin{enumerate}
+\item[(a)] the hard clauses are satisfiable if and only if every instance that mentions a slot but no
+open slot holds when each slot that is not open takes its only open value, and every open slot has
+an allowed value;
+\item[(b)] if they are, an assignment is optimal if and only if it sets every inversion flag, gives
+every slot that is not open its only open value, and gives every open slot an allowed value of least
+cost $c_\sigma$; such an assignment is found with
+$|\mathcal{I}_0| + \sum_\sigma |D(\sigma)|\, |\mathcal{I}_\sigma|$ evaluations of predicates, where
+$\mathcal{I}_\sigma$ are the instances that mention the open slot $\sigma$ and $\mathcal{I}_0$ those
+that mention a slot but no open slot, which is polynomial under the assumptions of
+Proposition~3.3;
+\item[(c)] the greedy planner of Section~4.3 stops with violations it cannot remove
+if and only if the hard clauses are unsatisfiable, and otherwise returns an optimal assignment; it
+can differ from the solver's optimum only in slots that have two allowed values of equal cost;
+\item[(d)] flat weights have the same optimal assignments as the lexicographic weights.
+\end{enumerate}
+If moreover every instance over constants only holds in the current tree, then by
+Proposition~3.1 and its proof the satisfying assignments are the admissible plans and the optimal ones
+the $\preceq$-least plans, so (a)--(d) also hold with these words.
+\end{pstmt}
+\begin{proof}
+File slots have no derived candidates. A plain file that another writer changed after the session is
+a constant (H3). Otherwise every candidate occurs at some stage, a non-neutral value is compatible
+with inverting $b_1$ only if it occurs at stage 0, and $v_1^-$ is the only value that does; so a file
+slot has one open value. Every slot has an open value: its current value, if no action changed the
+slot or another writer changed it after the session, and otherwise $v_1^-$, which occurs at stage 0.
+H5 sets every flag; then the keep clauses of H2 hold and
+the invert clauses restrict each slot to its open values, so every slot that is not open is fixed at
+its only open value. By the premise every instance then constrains at most one slot, and every soft
+clause mentions the
+candidates of one slot only (a T1 clause of a trailing edit or of a gap, or the T2 or T4 unit clause
+of the slot); T3 is empty. The hard clauses are therefore a conjunction of conditions on single
+slots, which gives (a): the satisfying assignments are exactly those that set every flag, give every
+slot that is not open its only open value, and give every open slot an allowed value. The cost
+vector of such an assignment is the sum of the costs of its slots' values. By the weight argument in
+the proof of Proposition~3.1, which uses neither the invariants nor the encoding of H4, an assignment is optimal if and only if its cost vector is
+lexicographically least. The lexicographic order on integer vectors is compatible with addition, so
+a sum is least if and only if each of its terms is least, which gives (b); each instance of
+$\mathcal{I}_0$ is evaluated once, and each instance of $\mathcal{I}_\sigma$ once per open value of
+$\sigma$.
+
+(c) The greedy planner gives each slot its open values in the order: the current value, then neutral
+values, then the others by latest stage first. Cost never decreases along this order. The current
+value violates no soft clause. Every other value violates the slot's T2 or T4 clause and, if another
+writer changed the slot after the session, its T1 clause for that edit. A neutral value satisfies
+every gap clause, while a non-neutral open value other than the current value, which occurs at
+stage 0 and is $v_1^-$, satisfies exactly the gap clauses after which it occurs. Each violated
+clause forbids one tuple. If none of its slots is open, it holds in no satisfying assignment. Otherwise exactly one of its slots, $\sigma$, is
+open, and moving $\sigma$ affects no other slot's clauses. If the hard clauses are satisfiable,
+every slot $\sigma$ in a violated clause has an allowed value, which removes every violated clause on
+$\sigma$; so the best single-slot move removes every violated clause on its slot, and the planner,
+which keeps the first value of largest gain, takes that slot's first allowed value in the order. The
+slot is never moved again, so the planner stops after at most one move per open slot, below its bound
+of $10\,|\text{slots}| + 10$ moves, with every slot at its first allowed value in an order of
+non-decreasing cost, which is a least-cost allowed value. Conversely, a choice the planner returns
+satisfies H1--H5 by construction, so when the hard clauses are unsatisfiable it stops with
+violations. Two optimal assignments can differ only where a slot has two allowed values of equal
+cost.
+
+(d) The current value costs $(0, 0, 0)$. Every other value of the slot violates the same T2 or T4
+unit clause, so its cost is $(n_1, 1, 0)$ or $(n_1, 0, 1)$ with the same last two components for all
+of them, and the lexicographic order and the sum of the components both rank these values by $n_1$.
+So the two orders have the same least values in every slot, and the flat cost of an assignment is
+again a sum over slots.
+\end{proof}
+
+The specification of Table~1 meets the premise. A \textsf{Covers} instance has one file
+atom and one entry atom, a \textsf{Refers} instance one entry atom and one file atom, and the
+instances of \textsf{Cites}, \textsf{Sealed}, \textsf{LedgerValid} and \textsf{Readable} have file
+atoms only; an entry atom of a structured file planned as a whole file stands for that file's slot,
+which is not open. So no instance mentions two open slots, and on the trials of F1--F6 in which no
+instance is refused, whole-session planning is the per-slot choice of Proposition~3.6:
+polynomial, with nothing for a search to do. Ties can arise only at index entries. A ledger planned
+by rows is mentioned by no instance (\textsf{LedgerValid} applies only to a ledger
+planned as a whole file, and \textsf{Readable} only to the index and the seal), so every open value of a row is allowed; a row has no derived candidates,
+so it is open only if another writer changed it after the session, and then its current value is open,
+costs nothing, and is strictly cheapest. At a manifest entry, \textsf{Covers} allows only the value
+derived from its data file, which is constant or has one open value, so at most one value is
+allowed. At an index entry,
+\textsf{Refers} always allows $\bot$ and allows a title exactly when the document exists at its only
+open value. The current value costs nothing, and it is open when the session did not change the
+entry, when another writer changed it after the session, or when it equals $v_1^-$; then either it
+is allowed and strictly cheapest, or the document is absent and no value but $\bot$ is allowed. A tie
+therefore needs an index entry that the session changed, that no one changed afterwards, and whose
+current value differs from $v_1^-$, with $v_1^- \neq \bot$. Its open values are $v_1^-$ and, when
+the session touched its document, some candidate content of that document is absent, and $\bot$
+does not occur in the entry's history, the derived $\bot$, which is neutral. That happens when the session deleted the document without
+removing its entry, or when the document was absent at some point of the session (created by it, or
+deleted by another writer between two of its actions). \textsf{Refers} allows $v_1^-$ when the
+document exists at its only open value. Both values cost one T4 change; $\bot$ satisfies every gap
+clause, and $v_1^-$ satisfies the clause of an edit between two of the session's actions exactly when
+it occurs after that edit. So if $v_1^-$ is allowed and occurs after every such edit to the entry,
+the two values tie: the greedy planner, which tries neutral values first, drops the entry, and the
+solver may keep either. That includes the case in which the session itself later wrote $v_1^-$ over
+the edit. If $v_1^-$ is allowed but does not occur after some such edit, $\bot$ is strictly cheaper,
+and both
+planners drop the index entry of a document that inverting the session restores: the tiers count
+that edit against $v_1^-$ and nothing against $\bot$, and \textsf{Refers} does not require a document
+to be indexed.
+When instances couple two open slots, as in the coupled workspace of Section~4.5, the
+decomposition fails: the value of one slot restricts the other, a single-slot move can make no
+progress although an admissible plan exists, and whole-session planning is NP-hard in general (the
+whole-session reduction of Proposition~3.3 uses instances over three open slots).
+
+\bibliographystyle{plain}
+\bibliography{../../references}
+\end{document}

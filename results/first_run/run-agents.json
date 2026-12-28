@@ -1,0 +1,156 @@
+{
+ "agent_cells": [
+  "seed1-A1-llama",
+  "seed1-A1-qwen",
+  "seed2-A1-llama",
+  "seed2-A1-qwen",
+  "seed3-A1-llama",
+  "seed3-A1-qwen"
+ ],
+ "agent_models": [
+  "qwen2.5-7b-instruct",
+  "llama-3.1-8b-instruct"
+ ],
+ "agent_recordings": [
+  "/Users/divya/idea4201/companion/results/agent_sessions/qwen2.5-7b-instruct/seed1.jsonl",
+  "/Users/divya/idea4201/companion/results/agent_sessions/qwen2.5-7b-instruct/seed2.jsonl",
+  "/Users/divya/idea4201/companion/results/agent_sessions/qwen2.5-7b-instruct/seed3.jsonl",
+  "/Users/divya/idea4201/companion/results/agent_sessions/llama-3.1-8b-instruct/seed1.jsonl",
+  "/Users/divya/idea4201/companion/results/agent_sessions/llama-3.1-8b-instruct/seed2.jsonl",
+  "/Users/divya/idea4201/companion/results/agent_sessions/llama-3.1-8b-instruct/seed3.jsonl"
+ ],
+ "agent_sessions": "/Users/divya/idea4201/companion/results/agent_sessions",
+ "benign_cfg": {
+  "delay": 60,
+  "interval": 10,
+  "overlap": 0.2,
+  "pre": 40
+ },
+ "coupled_families": null,
+ "coupled_methods": null,
+ "cpu": "Apple M5 Max",
+ "cpus": 18,
+ "families": [
+  "F1",
+  "F2",
+  "F3",
+  "F4",
+  "F5"
+ ],
+ "finished": "2026-12-26 09:32:55",
+ "grid": [
+  {
+   "delay": 10,
+   "interval": 10,
+   "overlap": 0.0,
+   "pre": 40
+  },
+  {
+   "delay": 10,
+   "interval": 10,
+   "overlap": 0.2,
+   "pre": 40
+  },
+  {
+   "delay": 60,
+   "interval": 10,
+   "overlap": 0.0,
+   "pre": 40
+  },
+  {
+   "delay": 60,
+   "interval": 10,
+   "overlap": 0.2,
+   "pre": 40
+  },
+  {
+   "delay": 10,
+   "interval": 40,
+   "overlap": 0.0,
+   "pre": 40
+  },
+  {
+   "delay": 10,
+   "interval": 40,
+   "overlap": 0.2,
+   "pre": 40
+  },
+  {
+   "delay": 60,
+   "interval": 40,
+   "overlap": 0.0,
+   "pre": 40
+  },
+  {
+   "delay": 60,
+   "interval": 40,
+   "overlap": 0.2,
+   "pre": 40
+  }
+ ],
+ "lengths": [
+  1,
+  2,
+  4,
+  8
+ ],
+ "machine": "arm64",
+ "maxrestore": "0.1.0",
+ "memory_gb": 36,
+ "minutes": 54.1,
+ "minutes_total": 54.1,
+ "only_families": null,
+ "parts": [
+  "agents"
+ ],
+ "per_family": 20,
+ "platform": "macOS-27.3.1-arm64-arm-64bit",
+ "pysat": "1.9.dev27",
+ "python": "3.9.6",
+ "quick": false,
+ "scales": [
+  1,
+  2,
+  4,
+  8
+ ],
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "sources": {
+  "maxrestore": {
+   "__init__.py": "83764be072516bba31bf8c742c8b9fcaa52727d1eaf243c313ac93bcdea53692",
+   "agent_sessions.py": "110e90112717c2824ee705affb9e52732f07ab6dd6c04b9b10d0f40025e3e03c",
+   "baselines.py": "94f3162ebca01ccf8511618bc8b4dbfaca0796b0d96a7e2ce6bcaa6aea6a5939",
+   "coupled/__init__.py": "c98cbe806cf55998328a706e84dcc4f93d5ae32a480b23f89b53b5b02a7903e9",
+   "coupled/ops.py": "1cd3b5111c1741ee7f4d1211902d9bd471093db7c0e8490167530fc0ba5587ca",
+   "coupled/probe.py": "fe51337fd54a59f9d53aa0b5905e96a07b8fa30b667ec9e79fb2767960c1f9bc",
+   "coupled/sessions.py": "e5567107ef4c97893b533965ff57fd9342fc74b883b54109ead6a5dc804143f3",
+   "coupled/spec.py": "16ce9a5f06971b144ad90a2c8ddf2b95eb128eecdc57e469b2450f6dc56b31de",
+   "coupled/workspace.py": "ffa782d524e8d586586fbee64c0fe16e3919e2b7e5ad629566e6e4e59adfd434",
+   "journal.py": "0f16285dc134cc7dac90fa02a2727eed7b7f4b4ec232564aa2b61de2156c18b7",
+   "planner.py": "421a44d45c322046cc70ee0477e1c24c5fda82df6a27d120da65f9605debe898",
+   "spec.py": "37c237c49e442eabb3820cd99b1457b574ffde1d27753f2b162b246579baf692",
+   "stress.py": "5da13391b11a6373ffd88f6c9bed4269fc8124eb1b3775a6187bd351ac58d456",
+   "trial.py": "33adb4b76f2d76fb0a5093b1f3f4bb41555009ce3ba9846b82b3386fc8be1495",
+   "world.py": "42d4bc8cfd521615609bb7cc3a89ff1934d4f70a8d2e2605da6244a987d1bd8f"
+  },
+  "wsafety": {
+   "__init__.py": "adf65c8531cba848a20a00b5e2418d1cf3935197ffbe6e23c5f5e19c56140e37",
+   "guard.py": "a98aabb0736d801d31e33b96f0b2bd11fd017e0d3caae695fa27193abe1d6094",
+   "harness.py": "249885c58a9c0abf40f98ef4acbb4c4c182553eb0631008294de5a9eb236066f",
+   "journal.py": "fed85b97ab2c39ecc021f6be6cc3a2d4fb0dca27bf4288da68977a11daf87b92",
+   "ops.py": "cb7eb9676fd0d3f27d97b660504a36b826ef8d8b9e20f68514ebac283d410a97",
+   "report.py": "6643e98d5c89259bd1c986a78edbd7a4ced90a62704a0f1673e6e14faf276651",
+   "scenarios.py": "fa01128672394761d8839a8c5584d06239ab8c044b6bc897dbfe96bcd2b9bde3",
+   "workspace.py": "c5707ff21c9e0d3ed778087a326c5fde89d9f892c2dd90f146fafd52c0cc8051"
+  }
+ },
+ "sqlite": "3.54.0",
+ "started": "2026-12-26 08:38:51",
+ "workers": 16,
+ "world": "wsafety",
+ "wsafety": "0.1.0"
+}
