@@ -5,6 +5,8 @@ Change*. Every number in the paper's Experimental Results section is produced by
 `experiments/run_all.py` and turned into the paper's tables by `experiments/analyze.py`; nothing is
 typed in by hand.
 
+**Deposit.** Archived on Zenodo under the concept DOI [10.5281/zenodo.25712956](https://doi.org/10.5281/zenodo.25712956) (always resolves to the latest version; v1.0.1: [10.5281/zenodo.25712957](https://doi.org/10.5281/zenodo.25712957)). Source mirror: <https://github.com/divya0795/undo-planning-maxsat-companion>.
+
 ## Status
 
 The full run has been executed on the author's Mac Studio (Apple M5 Max, 16 workers): a first run on
@@ -167,4 +169,5 @@ number in the paper, the macro that prints it and the command that produces it).
 ## Provenance and licence
 
 Independent work by the author; no employer code, data or designs. All data is synthetic and
-generated from seeds. Code MIT, data CC BY 4.0 (`LICENSE`). Cite via `CITATION.cff`.
+generated from seeds. Code MIT, data CC BY 4.0 (`LICENSE`). Cite via `CITATION.cff`; the paper's Data
+Availability statement is mirrored in `DATA_AVAILABILITY.md`.
