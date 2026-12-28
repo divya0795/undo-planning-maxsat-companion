@@ -7,7 +7,7 @@ typed in by hand.
 
 ## Status
 
-The full run has been executed on the authors' Mac Studio (Apple M5 Max, 16 workers): a first run on
+The full run has been executed on the author's Mac Studio (Apple M5 Max, 16 workers): a first run on
 2026-12-26, then, after a planner and measure defect it surfaced in the A1 agent sessions was fixed
 (amendment in `experiments/AGENT_SESSIONS.md`), a complete rerun on 2026-12-26/27. The paper's numbers
 are the rerun's: `results/raw.tar.gz` (unpack with `tar xzf results/raw.tar.gz -C results`),
@@ -41,7 +41,7 @@ source of any number, table or example in the paper.
 
 ## Dependency: the write-safety test set
 
-The trials run on the authors' write-safety release, `wsafety` v0.1.0 (a seeded synthetic tree of
+The trials run on the author's write-safety release, `wsafety` v0.1.0 (a seeded synthetic tree of
 1,262 files with checkable invariants, 300 harmful agent sessions in five families with benign twins,
 and the recovery timeline of its experiment 2). It is not copied here; pass its path with
 `--wsafety`. It must be public before the paper is submitted. `run-*.json` records the SHA-256 of
@@ -166,5 +166,5 @@ number in the paper, the macro that prints it and the command that produces it).
 
 ## Provenance and licence
 
-Independent work by the authors; no employer code, data or designs. All data is synthetic and
+Independent work by the author; no employer code, data or designs. All data is synthetic and
 generated from seeds. Code MIT, data CC BY 4.0 (`LICENSE`). Cite via `CITATION.cff`.

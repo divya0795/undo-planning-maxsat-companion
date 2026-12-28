@@ -6,7 +6,7 @@ grid has run and its results are released with the code.
 
 ## Status (read first)
 
-The full run has been executed on the authors' Mac Studio (Apple M5 Max, 16 workers): a first run on
+The full run has been executed on the author's Mac Studio (Apple M5 Max, 16 workers): a first run on
 2026-12-26, then, after a planner and measure defect it surfaced in the A1 agent sessions was fixed
 (amendment in `experiments/AGENT_SESSIONS.md`), a complete rerun on 2026-12-26/27. The paper's numbers
 are the rerun's: `results/raw.tar.gz` (unpack with `tar xzf results/raw.tar.gz -C results`),
@@ -18,9 +18,9 @@ source of any number, table or example in the paper. The smoke test below needs 
 ## Requirements
 
 - Python 3.9 or newer; PySAT (`python-sat==1.9.dev27`, the only dependency, `requirements.txt`).
-- The write-safety test set `wsafety` v0.1.0 (the authors' own release, a separate repository; it must
+- The write-safety test set `wsafety` v0.1.0 (the author's own release, a separate repository; it must
   be public before submission). Pass its path with `--wsafety` or the `WSAFETY` variable.
-- Smoke test: any laptop, about 1 GB of memory. Full grid: a multi-core machine; the authors use 16
+- Smoke test: any laptop, about 1 GB of memory. Full grid: a multi-core machine; the author uses 16
   worker processes on an Apple M5 Max. No GPU and no network for the grid. Only the A1 recordings
   (`experiments/AGENT_SESSIONS.md`) need a language model: `llama-server` with the two Q4_K_M GGUF
   models; the released recordings let a reviewer rerun the A1 trials without one.
