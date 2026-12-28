@@ -45,9 +45,11 @@ source of any number, table or example in the paper.
 
 The trials run on the author's write-safety release, `wsafety` v0.1.0 (a seeded synthetic tree of
 1,262 files with checkable invariants, 300 harmful agent sessions in five families with benign twins,
-and the recovery timeline of its experiment 2). It is not copied here; pass its path with
-`--wsafety`. It must be public before the paper is submitted. `run-*.json` records the SHA-256 of
-each of its source files, so a run can be matched to the exact version used.
+and the recovery timeline of its experiment 2). It is not copied here: it is archived on Zenodo
+(DOI [10.5281/zenodo.25717573](https://doi.org/10.5281/zenodo.25717573)) and mirrored at
+<https://github.com/divya0795/agent-write-safety> (tag `v0.1.0`); pass its path with `--wsafety`.
+`run-*.json` records the SHA-256 of each of its source files, so a run can be matched to the exact
+version used; the archived v0.1.0 matches the hashes recorded for the paper's runs.
 
 Python 3.9 or newer; the only other package is PySAT (`requirements.txt`).
 

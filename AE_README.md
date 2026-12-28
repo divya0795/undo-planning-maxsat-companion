@@ -18,8 +18,9 @@ source of any number, table or example in the paper. The smoke test below needs 
 ## Requirements
 
 - Python 3.9 or newer; PySAT (`python-sat==1.9.dev27`, the only dependency, `requirements.txt`).
-- The write-safety test set `wsafety` v0.1.0 (the author's own release, a separate repository; it must
-  be public before submission). Pass its path with `--wsafety` or the `WSAFETY` variable.
+- The write-safety test set `wsafety` v0.1.0 (the author's own release, a separate repository: Zenodo
+  DOI 10.5281/zenodo.25717573, <https://github.com/divya0795/agent-write-safety>, tag `v0.1.0`). Pass
+  its path with `--wsafety` or the `WSAFETY` variable.
 - Smoke test: any laptop, about 1 GB of memory. Full grid: a multi-core machine; the author uses 16
   worker processes on an Apple M5 Max. No GPU and no network for the grid. Only the A1 recordings
   (`experiments/AGENT_SESSIONS.md`) need a language model: `llama-server` with the two Q4_K_M GGUF
